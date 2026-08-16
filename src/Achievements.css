@@ -1,0 +1,114 @@
+.achievements-section {
+    padding: 60px 40px;
+    background: #f7fbff;
+}
+
+.achievements-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.achievements-header {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+.achievements-header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 16px 0 14px;
+}
+
+.achievements-header p {
+    color: #475569;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.achievement-card {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 28px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
+}
+
+.achievement-value {
+    width: fit-content;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #dbeafe;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.achievement-card h3 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.achievement-card p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.achievement-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.achievement-tags span {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+    .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .achievements-section {
+        padding: 40px 20px;
+    }
+
+    .achievements-header h2 {
+        font-size: 34px;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,208 @@
+.banner {
+    padding: 48px 40px 60px;
+    background: #f7fbff;
+}
+
+.banner-content {
+    max-width: 1400px;
+    margin: auto;
+    min-height: 76vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 56px;
+    padding: 64px;
+    background: linear-gradient(135deg, #e0f7ff 0%, #ffffff 48%, #dbeafe 100%);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
+}
+
+.text-content {
+    flex: 1;
+    text-align: left;
+}
+
+.text-content h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 800;
+    color: #0f172a;
+    margin: 18px 0 12px;
+    line-height: 1;
+}
+
+.intro {
+    font-size: clamp(22px, 3vw, 32px);
+    color: #075985;
+    margin-bottom: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.desc {
+    max-width: 680px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #334155;
+    margin-bottom: 34px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 760px;
+}
+
+.details p {
+    background: rgba(255, 255, 255, 0.86);
+    padding: 16px 18px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #334155;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.details strong {
+    color: #0f172a;
+}
+
+.image {
+    flex: 0 0 380px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-orbit {
+    position: relative;
+    width: min(380px, 100%);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+.profile-photo {
+    width: min(380px, 100%);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid white;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.18);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-orbit:hover .profile-photo {
+    transform: scale(1.04);
+}
+
+.tech-circle {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.25);
+    transition: transform 0.75s cubic-bezier(.2, .9, .2, 1.18), opacity 0.25s ease;
+    z-index: 3;
+}
+
+.tech-circle img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    transition: transform 0.75s cubic-bezier(.2, .9, .2, 1.18);
+}
+
+.profile-orbit:hover .tech-circle {
+    opacity: 1;
+}
+
+.profile-orbit:hover .tech-circle-top {
+    transform: translate(-120%, -325%) rotate(360deg) scale(1);
+    transition-delay: 0.02s;
+}
+
+.profile-orbit:hover .tech-circle-right {
+    transform: translate(235%, -135%) rotate(420deg) scale(1);
+    transition-delay: 0.08s;
+}
+
+.profile-orbit:hover .tech-circle-bottom {
+    transform: translate(70%, 235%) rotate(480deg) scale(1);
+    transition-delay: 0.14s;
+}
+
+.profile-orbit:hover .tech-circle-left {
+    transform: translate(-325%, 80%) rotate(540deg) scale(1);
+    transition-delay: 0.2s;
+}
+
+.profile-orbit:hover .tech-circle img {
+    transform: rotate(-360deg);
+}
+
+@media (max-width: 900px) {
+    .banner {
+        padding: 30px 20px;
+    }
+
+    .banner-content {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        min-height: auto;
+        padding: 34px;
+        gap: 34px;
+    }
+
+    .image {
+        flex: none;
+        width: 100%;
+    }
+
+    .profile-orbit {
+        max-width: 280px;
+    }
+
+    .tech-circle {
+        width: 76px;
+        height: 76px;
+    }
+
+    .tech-circle img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .profile-orbit:hover .tech-circle-top {
+        transform: translate(-105%, -285%) rotate(360deg) scale(1);
+    }
+
+    .profile-orbit:hover .tech-circle-right {
+        transform: translate(190%, -125%) rotate(420deg) scale(1);
+    }
+
+    .profile-orbit:hover .tech-circle-bottom {
+        transform: translate(60%, 190%) rotate(480deg) scale(1);
+    }
+
+    .profile-orbit:hover .tech-circle-left {
+        transform: translate(-285%, 70%) rotate(540deg) scale(1);
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
